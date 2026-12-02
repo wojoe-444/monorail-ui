@@ -12,9 +12,3 @@ export function DashMark({ className }: { className?: string }) {
     </span>
   )
 }
-
-/** True while focus is in a text field, where page shortcuts must not fire. */
-export function typing(e: KeyboardEvent) {
-  const t = e.target as HTMLElement | null
-  return !!t && (t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName))
-}

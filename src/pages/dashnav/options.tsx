@@ -5,11 +5,12 @@ import { cn } from '@/lib/utils'
 import { HubOption } from './HubOption'
 import { SidebarOption } from './SidebarOption'
 import { SubnavBarOption } from './SubnavBarOption'
-import { SwitcherOption } from './SwitcherOption'
 import { WorkbookTabsOption } from './WorkbookTabsOption'
 
 /** One way to move between the pages of a single dashboard. */
 export interface DashNavOption {
+  /** Kept when options are dropped, so A always means the same option in review notes. */
+  letter: string
   path: string
   label: string
   description: string
@@ -45,29 +46,29 @@ function Body({ className }: { className?: string }) {
 
 export const DASHNAV_OPTIONS: DashNavOption[] = [
   {
+    letter: 'A',
     path: '/dashnav/subnav',
     label: 'Sub-navigation bar',
-    description: 'A second bar under the top bar: the dashboard’s name and actions, its pages as underline tabs.',
-    good: 'Familiar (Stripe, Vercel, GitHub). Every page is one click away and always visible.',
-    cost: 'Two bars of chrome stacked at the top. Tabs run out of room past about eight pages.',
+    description: 'One bar under the top bar: the dashboard’s name, its pages as underline tabs and its actions, all on a single line.',
+    good: 'Familiar (Stripe, Vercel, GitHub). Every page is one click away and always visible, for one thin line of chrome.',
+    cost: 'Plain text tabs look a lot like the top bar’s own menus. Tabs run out of room past about eight pages.',
     page: SubnavBarOption,
     wire: (
       <Frame>
-        <div className="flex shrink-0 flex-col gap-1 border-b px-1.5 pt-1.5">
-          <div className={cn(line, 'w-1/3')} />
-          <div className="flex gap-1.5">
-            <div className={cn('h-1 w-5 rounded-full', nav)} />
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="h-1 w-4 rounded-full bg-foreground/15" />
-            ))}
-          </div>
-          <div className="h-px" />
+        <div className="flex h-3 shrink-0 items-center gap-1.5 border-b px-1.5">
+          <div className={cn(line, 'w-5')} />
+          <div className="h-2 w-px bg-foreground/20" />
+          <div className={cn('h-1 w-5 rounded-full', nav)} />
+          {[1, 2, 3, 4].map((i) => (
+            <div key={i} className="h-1 w-4 rounded-full bg-foreground/15" />
+          ))}
         </div>
         <Body />
       </Frame>
     ),
   },
   {
+    letter: 'B',
     path: '/dashnav/sidebar',
     label: 'Dashboard sidebar',
     description: 'The dashboard’s own sidebar inside the page, pages in labelled groups, folding to an icon rail.',
@@ -89,49 +90,29 @@ export const DASHNAV_OPTIONS: DashNavOption[] = [
     ),
   },
   {
-    path: '/dashnav/switcher',
-    label: 'Title switcher',
-    description: '“World Development / Ledger ▾”: the page title opens a menu of pages, with previous / next and [ ] keys.',
-    good: 'One thin line of chrome, so dense pages keep nearly the whole window. Scales to any number of pages.',
-    cost: 'Sibling pages are hidden until you open the menu, so they are easy to miss on a first visit.',
-    page: SwitcherOption,
-    wire: (
-      <Frame>
-        <div className="flex shrink-0 items-center gap-1 border-b px-1.5 py-1">
-          <div className={cn(line, 'w-6')} />
-          <div className={cn('h-1.5 w-8 rounded-sm', nav)} />
-          <div className="ml-auto flex gap-0.5">
-            <div className="size-1.5 rounded-sm bg-foreground/20" />
-            <div className="size-1.5 rounded-sm bg-foreground/20" />
-          </div>
-        </div>
-        <Body />
-      </Frame>
-    ),
-  },
-  {
+    letter: 'D',
     path: '/dashnav/workbook',
     label: 'Workbook tabs',
-    description: 'Sheet tabs along the bottom edge, like a spreadsheet. The top keeps only the dashboard’s name.',
-    good: 'Natural for a grid-first dashboard; spreadsheet users look there already. Keeps the top quiet.',
-    cost: 'Unusual on the web, and it sits far from the title. Easy to overlook on a phone.',
+    description:
+      'Sheet tabs right under the top bar, the dashboard’s name at their left. The open tab joins the page below, like the front sheet of a workbook.',
+    good: 'Clearly a different layer from the top bar, so it reads as “pages of this dashboard”. One line, and it suits a grid-first dashboard.',
+    cost: 'Filled tabs take more width than plain text tabs, so they run out of room sooner on narrow screens.',
     page: WorkbookTabsOption,
     wire: (
       <Frame>
-        <div className="shrink-0 border-b px-1.5 py-1">
-          <div className={cn(line, 'w-1/3')} />
-        </div>
-        <Body />
-        <div className="flex shrink-0 gap-1 border-t bg-foreground/5 px-1.5 pb-1">
-          <div className={cn('h-1.5 w-5 rounded-b-sm', nav)} />
+        <div className="flex h-3 shrink-0 items-end gap-0.5 border-b px-1.5">
+          <div className={cn(line, 'mr-1 mb-1 w-5')} />
+          <div className="-mb-px h-2.5 w-6 rounded-t-sm border border-b-0 border-primary/60 bg-background" />
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-1.5 w-4 rounded-b-sm bg-foreground/15" />
+            <div key={i} className="h-2 w-5 rounded-t-sm bg-foreground/12" />
           ))}
         </div>
+        <Body />
       </Frame>
     ),
   },
   {
+    letter: 'E',
     path: '/dashnav/hub',
     label: 'Hub and spokes',
     description: 'The dashboard opens on a page of cards. Inside a page: a back link to the hub and a “Jump to” menu.',

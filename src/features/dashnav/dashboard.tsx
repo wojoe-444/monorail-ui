@@ -58,12 +58,6 @@ export const DASH_PAGES: DashPage[] = [
 
 export const pageById = (id: string) => DASH_PAGES.find((p) => p.id === id) ?? DASH_PAGES[0]
 
-/** Previous and next page in order, for prev / next controls. */
-export function neighbours(id: string) {
-  const i = DASH_PAGES.findIndex((p) => p.id === id)
-  return { prev: i > 0 ? DASH_PAGES[i - 1] : undefined, next: i < DASH_PAGES.length - 1 ? DASH_PAGES[i + 1] : undefined }
-}
-
 /**
  * A dashboard page's content. Ledger fills the remaining height and scrolls
  * inside its grid; the others scroll as a padded column. Place it in a flex

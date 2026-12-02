@@ -16,16 +16,16 @@ export function DashNavPage() {
     <div className="flex flex-col gap-8">
       <PageHeader
         title="Dashboard navigation"
-        description={`The top bar moves between dashboards. These are five ways to move between the pages inside one, each built around the same sample: ${DASHBOARD.name}, ${DASH_PAGES.length} pages, with the Ledger as one of them.`}
+        description={`The top bar moves between dashboards. These are ${['no', 'one', 'two', 'three', 'four', 'five', 'six'][DASHNAV_OPTIONS.length] ?? DASHNAV_OPTIONS.length} ways to move between the pages inside one, each built around the same sample: ${DASHBOARD.name}, ${DASH_PAGES.length} pages, with the Ledger as one of them.`}
       />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
-        {DASHNAV_OPTIONS.map((o, i) => (
+        {DASHNAV_OPTIONS.map((o) => (
           <a key={o.path} href={href(o.path)} className="group rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <Card className="h-full transition-colors group-hover:border-ring/50">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <span className="flex size-5 items-center justify-center rounded-md bg-muted text-[11px] font-semibold text-muted-foreground tabular-nums">
-                    {String.fromCharCode(65 + i)}
+                    {o.letter}
                   </span>
                   {o.label}
                   <ArrowUpRight className="ml-auto size-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />

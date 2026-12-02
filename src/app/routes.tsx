@@ -267,7 +267,7 @@ export const NAV: NavSection[] = [
         label: 'Dashboard navigation',
         icon: Waypoints,
         page: DashNavPage,
-        description: 'Five ways to move between the pages inside one dashboard, when the top bar moves between dashboards.',
+        description: 'Ways to move between the pages inside one dashboard, when the top bar moves between dashboards.',
         children: DASHNAV_OPTIONS.map((o) => ({
           path: o.path,
           label: o.label,
