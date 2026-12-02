@@ -28,7 +28,7 @@ React 19, TypeScript (strict), Vite, Tailwind CSS v4, Radix primitives (`radix-u
 | `src/app/routes.tsx` | Every page and the drawer's sections. **The one place to add a page.** |
 | `src/pages/CatalogPage.tsx` | The front page: the catalog, generated from `NAV`. |
 | `src/pages/` | One file per page. |
-| `src/components/layout/` | `AppShell`, `SideNav`, `TopBar`, `TopBarPortal`, `PageHeader` and the other header styles (see "Choosing a page header"), `PageTabs`, `PageSteps`, `StatusStrip`, `BrandMark`, nav types. |
+| `src/components/layout/` | `AppShell`, `SideNav`, `TopBar`, `TopBarPortal`, `PageHeader` and the other header styles (see "Choosing a page header"), `PageTabs`, `PageSteps`, `WorkbookTabs`, `TopNav`, `StatusStrip`, `BrandMark`, nav types. |
 | `src/components/ui/` | The UI kit (Button, Card, Dialog, Popover, `SearchField`, `SaveBar`, `Table`, `TableCard`, `FileTree`, …). |
 | `src/components/search/` | The command palette (Ctrl+K, or the top bar's search field): one search over every page and subpage in `NAV`. Open it from code with `openSearch({ section, query })`. |
 | `src/features/wiki/`, `src/pages/wiki/` | Wiki layouts (sample Chicago 'L' content): portal, article, entity profile, dataset, three-pane docs, directory, glossary, timeline. Copy a layout from here when building a content page. |
@@ -87,6 +87,7 @@ When one page has several sections (a detail page with Overview / Activity / Set
 - **`PageTabs` is the default.** Chips with an optional icon and count. The bar sticks under the top bar while the page scrolls. Pass `sticky={false}` on `layout: 'full'` pages or inside a card.
 - **`PageSteps`** is for sub-pages in a set order (setup flows, multi-page forms). Pair it with `PageStepsFooter` for Back / Next. Later steps aren't clickable unless you pass `allowSkip`.
 - Both keep the active section in the URL (`?tab=<id>`), so sections are linkable and back/forward works. Read it with `usePageTab(tabs)`, which returns `[active, setActive, hrefFor]`. The first tab is the default and has no query.
+- **`WorkbookTabs`** is for a dashboard with several pages of its own (Overview, Ledger, Regions, ...), mainly under a top-navigation theme, where the top bar moves between dashboards. It is a whole `layout: 'full'` page: a strip under the top bar with the dashboard's name, its pages as sheet tabs and its `actions`, then the open page as a sheet that fills the rest. It renders the page's `h1`, keeps the open page in `?tab=` like `PageTabs`, and shows a + after the tabs when you pass `onAdd`. Example: `src/pages/dashnav/WorkbookTabsOption.tsx`; other in-dashboard patterns are under Page types > Dashboard navigation.
 - Use `Segmented` instead for a compact toggle that changes a view in place (chart range, list or grid). Use `PageTabs` when the sections are different content.
 
 ```tsx
@@ -185,6 +186,7 @@ Need a component the kit doesn't have (tabs that switch panels inside a card, sh
 - To change the app's default look, set `defaultMode` / `defaultPalette` in `src/app/config.ts` (palette ids are in `src/lib/palettes.ts`). That's all it takes: the theme is applied before React's first render. The `:root` values in `theme.css` only show for the instant before the script loads.
 - To add a brand palette, add an entry to `PALETTES` in `src/lib/palettes.ts` (primary hue/chroma, neutral hue/chroma, drawer style). Don't edit token values in `theme.css` to restyle. `theme.ts` overwrites them at runtime.
 - Picture themes are palettes with a `backdrop`: a drawing behind the app, with the page, cards and drawer as frosted glass (`layout: 'panel'`, `'glass'`, or `'liquid'` for clearer, heavier glass with lit edges over dark, moody pictures). To add one, write a drawing module in `scripts/backdrops/` (copy one that exists; helper files start with `_`), run `npm run backdrops -- <id>` (it renders the drawing with Chrome into `src/assets/backdrops/<id>.webp`, `<id>-blur.webp` and `<id>-thumb.webp`), then add it to `BACKDROPS` with `picture('<id>')` and add the palette. The frost is that pre-blurred copy, not a live blur: don't add `backdrop-filter` to these themes, it makes scrolling lag. Cards on these themes are translucent; keep page content inside cards or headers so it stays readable over the picture.
+- A palette with `nav: 'top'` drops the drawer: the nav sections become menus in a full-width top bar (`TopNav`), and Settings becomes a gear icon. Cloud (the default), Porcelain, Linen and Meridian do this; they share the ribbon drawing in `scripts/backdrops/_ribbons.mjs` and near-neutral glass (`neutralGlass` in `palettes.ts`). Code that needs to know reads `useNavPlacement()` from `src/lib/theme.ts`.
 - Read the current mode with `useThemeMode()` when code needs it (e.g. a chart library's theme option).
 
 ## Don't

@@ -21,6 +21,7 @@ import {
   Sparkles,
   SquareLibrary,
   TrainFront,
+  Waypoints,
 } from 'lucide-react'
 
 import type { NavItem, NavSection } from '@/components/layout/nav'
@@ -33,6 +34,8 @@ import { ComponentsPage } from '@/pages/ComponentsPage'
 import { BannerExample } from '@/pages/headers/BannerExample'
 import { CollapsingExample } from '@/pages/headers/CollapsingExample'
 import { CommandBarExample } from '@/pages/headers/CommandBarExample'
+import { DashNavPage } from '@/pages/dashnav/DashNavPage'
+import { DASHNAV_OPTIONS } from '@/pages/dashnav/options'
 import { DenseOverviewExample } from '@/pages/DenseOverviewExample'
 import { EntityExample } from '@/pages/headers/EntityExample'
 import { ListHeaderExample } from '@/pages/headers/ListHeaderExample'
@@ -165,18 +168,65 @@ export const NAV: NavSection[] = [
         page: PageHeadersPage,
         description: 'Nine header styles and when to use each.',
         children: [
-          { path: '/headers/command-bar', label: 'Command bar', page: CommandBarExample, description: 'Tools and dense data: title, tabs and actions in the top bar.' },
-          { path: '/headers/summary', label: 'Summary', page: SummaryHeaderExample, description: 'Dashboards and reports: metrics beside the title.' },
+          {
+            path: '/headers/command-bar',
+            label: 'Command bar',
+            page: CommandBarExample,
+            description: 'Tools and dense data: title, tabs and actions in the top bar.',
+          },
+          {
+            path: '/headers/summary',
+            label: 'Summary',
+            page: SummaryHeaderExample,
+            description: 'Dashboards and reports: metrics beside the title.',
+          },
           { path: '/headers/banner', label: 'Banner', page: BannerExample, description: 'A front door: big title, search and shortcuts.' },
-          { path: '/headers/entity', label: 'Entity', page: EntityExample, description: 'Detail pages: icon tile, status badges, facts, underline tabs.' },
-          { path: '/headers/list', label: 'List toolbar', page: ListHeaderExample, description: 'Lists and tables: search, filter chips, sort, bulk actions.' },
-          { path: '/headers/split', label: 'Side header', page: SplitPageExample, description: 'Settings, forms and docs: a sticky left column.' },
-          { path: '/headers/collapsing', label: 'Collapsing', page: CollapsingExample, description: 'Long reading: a large title that moves into the top bar.' },
-          { path: '/headers/task', label: 'Task bar', page: TaskBarExample, description: 'Create and edit flows: close, steps, save status, commit.' },
+          {
+            path: '/headers/entity',
+            label: 'Entity',
+            page: EntityExample,
+            description: 'Detail pages: icon tile, status badges, facts, underline tabs.',
+          },
+          {
+            path: '/headers/list',
+            label: 'List toolbar',
+            page: ListHeaderExample,
+            description: 'Lists and tables: search, filter chips, sort, bulk actions.',
+          },
+          {
+            path: '/headers/split',
+            label: 'Side header',
+            page: SplitPageExample,
+            description: 'Settings, forms and docs: a sticky left column.',
+          },
+          {
+            path: '/headers/collapsing',
+            label: 'Collapsing',
+            page: CollapsingExample,
+            description: 'Long reading: a large title that moves into the top bar.',
+          },
+          {
+            path: '/headers/task',
+            label: 'Task bar',
+            page: TaskBarExample,
+            description: 'Create and edit flows: close, steps, save status, commit.',
+          },
         ],
       },
-      { path: '/examples/tabs', label: 'Page tabs', icon: PanelTop, page: TabbedPageExample, description: 'Sections inside one page, kept in the URL.' },
-      { path: '/examples/steps', label: 'Step flow', icon: ListOrdered, page: StepsPageExample, description: 'Sub-pages in a set order with Back and Next.' },
+      {
+        path: '/examples/tabs',
+        label: 'Page tabs',
+        icon: PanelTop,
+        page: TabbedPageExample,
+        description: 'Sections inside one page, kept in the URL.',
+      },
+      {
+        path: '/examples/steps',
+        label: 'Step flow',
+        icon: ListOrdered,
+        page: StepsPageExample,
+        description: 'Sub-pages in a set order with Back and Next.',
+      },
     ],
   },
   {
@@ -204,8 +254,27 @@ export const NAV: NavSection[] = [
         description: 'A drawer group with subpages, and the placeholder for pages not built yet.',
         children: [
           { path: '/projects/active', label: 'Active', page: () => <PlaceholderPage title="Active projects" />, description: 'A subpage.' },
-          { path: '/projects/archived', label: 'Archived', page: () => <PlaceholderPage title="Archived projects" />, description: 'Another subpage.' },
+          {
+            path: '/projects/archived',
+            label: 'Archived',
+            page: () => <PlaceholderPage title="Archived projects" />,
+            description: 'Another subpage.',
+          },
         ],
+      },
+      {
+        path: '/dashnav',
+        label: 'Dashboard navigation',
+        icon: Waypoints,
+        page: DashNavPage,
+        description: 'Ways to move between the pages inside one dashboard, when the top bar moves between dashboards.',
+        children: DASHNAV_OPTIONS.map((o) => ({
+          path: o.path,
+          label: o.label,
+          page: o.page,
+          layout: 'full' as const,
+          description: o.description,
+        })),
       },
       {
         path: '/wiki/layouts',
@@ -215,10 +284,35 @@ export const NAV: NavSection[] = [
         description: 'Eight layouts for a knowledge base, side by side.',
         children: [
           { path: '/wiki', label: 'Portal', icon: Library, page: WikiPortalPage, description: 'The wiki front page.' },
-          { path: '/wiki/article', label: 'Article', icon: FileText, page: WikiArticlePage, description: 'A long article with contents and infobox.' },
-          { path: '/wiki/station', label: 'Entity profile', icon: TrainFront, page: WikiStationPage, description: 'One thing, all its facts.' },
-          { path: '/wiki/dataset', label: 'Dataset', icon: Database, page: WikiDatasetPage, description: 'A table with its documentation.' },
-          { path: '/wiki/docs', label: 'Three-pane docs', icon: BookOpen, page: WikiDocsPage, layout: 'full', description: 'Navigation, page and outline.' },
+          {
+            path: '/wiki/article',
+            label: 'Article',
+            icon: FileText,
+            page: WikiArticlePage,
+            description: 'A long article with contents and infobox.',
+          },
+          {
+            path: '/wiki/station',
+            label: 'Entity profile',
+            icon: TrainFront,
+            page: WikiStationPage,
+            description: 'One thing, all its facts.',
+          },
+          {
+            path: '/wiki/dataset',
+            label: 'Dataset',
+            icon: Database,
+            page: WikiDatasetPage,
+            description: 'A table with its documentation.',
+          },
+          {
+            path: '/wiki/docs',
+            label: 'Three-pane docs',
+            icon: BookOpen,
+            page: WikiDocsPage,
+            layout: 'full',
+            description: 'Navigation, page and outline.',
+          },
           { path: '/wiki/stations', label: 'Directory', icon: List, page: WikiDirectoryPage, description: 'Browse every entry.' },
           { path: '/wiki/glossary', label: 'Glossary', icon: BookA, page: WikiGlossaryPage, description: 'Terms A to Z.' },
           { path: '/wiki/timeline', label: 'Timeline', icon: History, page: WikiTimelinePage, description: 'Events in order.' },
@@ -262,6 +356,8 @@ export const NAV: NavSection[] = [
   },
   {
     pinned: true,
-    items: [{ path: '/settings', label: 'Settings', icon: Settings, page: SettingsPage, description: 'Appearance: mode and color scheme.' }],
+    items: [
+      { path: '/settings', label: 'Settings', icon: Settings, page: SettingsPage, description: 'Appearance: mode and color scheme.' },
+    ],
   },
 ]
