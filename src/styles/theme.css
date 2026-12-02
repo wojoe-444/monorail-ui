@@ -22,6 +22,15 @@
   --radius: 0.625rem;
 
   /*
+   * Where things that stick under the top bar stop, inside the page's scroll
+   * area: the 40px top bar, and the top bar plus the 32px page padding. Use
+   * them as `top-(--sticky-top)` / `top-(--sticky-top-padded)`. With top
+   * navigation the bar sits outside the scroll area, so both drop by 40px.
+   */
+  --sticky-top: 2.5rem;
+  --sticky-top-padded: 4.5rem;
+
+  /*
    * Defaults: the "Sand & Ink" palette (src/lib/palettes.ts). lib/theme.ts
    * overwrites these on <html> with the palette the user picked, so edit
    * palettes.ts, not these values, to change a scheme.
@@ -365,19 +374,31 @@ html:is([data-backdrop="glass"], [data-backdrop="liquid"]) [data-slot="app-body"
   margin-top: 0.625rem;
 }
 /*
- * Top navigation (a palette with `nav: 'top'`): no drawer. The frosted sheet
- * fills the window and the top bar is a full-width strip flush with the top
- * edge, with only a line under it.
+ * Top navigation (a palette with `nav: 'top'`): no drawer, and AppShell puts
+ * the top bar above the scrolling column instead of inside it. The bar lies
+ * right on the picture, full width; the page is one rounded frosted sheet
+ * below it, inset from the window's other three edges.
  */
-html[data-nav="top"][data-backdrop] [data-slot="app-body"] {
-  margin: 0;
-  border-width: 0;
-  border-radius: 0;
+html[data-nav="top"] {
+  --sticky-top: 0px;
+  --sticky-top-padded: 2rem;
 }
-html[data-nav="top"][data-backdrop] [data-slot="app-body"] > header {
-  border-width: 0 0 1px;
-  border-radius: 0;
+html[data-nav="top"][data-backdrop] [data-slot="top-bar"] {
+  border-color: transparent;
+  background: none;
+  backdrop-filter: none;
   padding-inline: 1.25rem;
+}
+html[data-nav="top"][data-backdrop] [data-slot="app-body"] {
+  margin: 0 0.625rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 0.5rem);
+  background: linear-gradient(var(--glass), var(--glass)), var(--frost);
+  background-clip: border-box;
+  box-shadow: var(--shadow-elevation-2);
+}
+html[data-nav="top"][data-backdrop] [data-slot="app-body"] > main {
+  margin-top: 0;
 }
 
 /*

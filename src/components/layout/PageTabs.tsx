@@ -143,9 +143,11 @@ export function PageTabs({ tabs, variant = 'chips', size = 'default', hideIcons 
 
   if (variant !== 'chips' || !sticky) return <div className={className}>{row}</div>
 
-  // top-10 = TopBar height; the negative margins match AppShell's page padding.
+  // --sticky-top: where the page's scroll area meets the top bar (see theme.css). The negative margins match AppShell's page padding.
   return (
-    <div className={cn('sticky top-10 z-[5] -mx-6 border-b bg-background/85 px-6 py-2 backdrop-blur lg:-mx-8 lg:px-8', className)}>
+    <div
+      className={cn('sticky top-(--sticky-top) z-[5] -mx-6 border-b bg-background/85 px-6 py-2 backdrop-blur lg:-mx-8 lg:px-8', className)}
+    >
       {row}
     </div>
   )
