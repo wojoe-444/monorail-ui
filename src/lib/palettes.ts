@@ -120,7 +120,7 @@ const BACKDROPS = {
   cloud: { ...picture('cloud'), layout: 'glass', dim: 0, color: 'oklch(0.96 0.006 245)' },
 } satisfies Record<string, Backdrop>
 
-export const DEFAULT_PALETTE = 'porcelain'
+export const DEFAULT_PALETTE = 'cloud'
 
 export const PALETTES: Palette[] = [
   { id: 'indigo-ink', name: 'Indigo Ink', blurb: 'Navy chrome, indigo primary', ph: 277, pc: 0.23, nh: 265, nc: 0.01, sidebar: 'dark' },
@@ -441,7 +441,7 @@ export const PALETTES: Palette[] = [
   {
     id: 'porcelain',
     name: 'Porcelain',
-    blurb: 'Default. Bright white ribbons, charcoal accent; menus along the top',
+    blurb: 'Bright white ribbons, charcoal accent; menus along the top',
     ph: 260, pc: 0.02, nh: 260, nc: 0.003, sidebar: 'dark', sh: 260,
     neutral: true,
     backdrop: BACKDROPS.porcelain,
@@ -470,7 +470,7 @@ export const PALETTES: Palette[] = [
   {
     id: 'cloud',
     name: 'Cloud',
-    blurb: 'White ribbons with a cool trace, clear blue accent; menus along the top',
+    blurb: 'Default. White ribbons with a cool trace, clear blue accent; menus along the top',
     ph: 248, pc: 0.13, nh: 245, nc: 0.005, sidebar: 'dark', sh: 245,
     neutral: true,
     backdrop: BACKDROPS.cloud,
