@@ -11,5 +11,5 @@ export const APP = {
   /** Light or dark until the person picks one in Settings > Appearance. */
   defaultMode: 'light' as 'light' | 'dark',
   /** A palette id from src/lib/palettes.ts. */
-  defaultPalette: 'sand-ink',
+  defaultPalette: 'porcelain',
 }

@@ -364,6 +364,21 @@ html:is([data-backdrop="glass"], [data-backdrop="liquid"]) [data-slot="app-body"
 html:is([data-backdrop="glass"], [data-backdrop="liquid"]) [data-slot="app-body"] > main {
   margin-top: 0.625rem;
 }
+/*
+ * Top navigation (a palette with `nav: 'top'`): no drawer. The frosted sheet
+ * fills the window and the top bar is a full-width strip flush with the top
+ * edge, with only a line under it.
+ */
+html[data-nav="top"][data-backdrop] [data-slot="app-body"] {
+  margin: 0;
+  border-width: 0;
+  border-radius: 0;
+}
+html[data-nav="top"][data-backdrop] [data-slot="app-body"] > header {
+  border-width: 0 0 1px;
+  border-radius: 0;
+  padding-inline: 1.25rem;
+}
 
 /*
  * Liquid glass: clearer, heavier glass with a lit top edge and faint rim, a
