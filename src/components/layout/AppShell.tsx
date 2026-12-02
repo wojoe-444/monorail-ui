@@ -3,11 +3,13 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { APP } from '@/app/config'
 import { SideNav } from '@/components/layout/SideNav'
 import { TopBar } from '@/components/layout/TopBar'
+import { TopNav, TopNavPinned } from '@/components/layout/TopNav'
 import { TopBarSlotProvider, useTopBarSlotHost } from '@/components/layout/TopBarSlot'
 import { CommandPalette } from '@/components/search/CommandPalette'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { prefs } from '@/lib/prefs'
 import { useRoute } from '@/lib/router'
+import { useNavPlacement } from '@/lib/theme'
 import { cn } from '@/lib/utils'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 
@@ -23,8 +25,8 @@ function initialCollapsed(): boolean {
 
 /**
  * The app frame: drawer on the left, top bar and the current page on the
- * right. Pages come from `sections` (src/app/routes.tsx). A normal page sits
- * in a centred column (max 1536px, 24/32px gutters) and the body scrolls; a
+ * right. Pages come from `sections` (src/app/routes.tsx). A normal page fills
+ * the body's full width with 24/32px gutters and the body scrolls; a
  * `layout: 'full'` page fills the body edge to edge and handles its own scrolling.
  */
 export function AppShell({ sections, topBarActions }: { sections: NavSection[]; topBarActions?: ReactNode }) {
@@ -32,6 +34,8 @@ export function AppShell({ sections, topBarActions }: { sections: NavSection[]; 
   const [collapsed, setCollapsed] = useState(initialCollapsed)
   const body = useRef<HTMLDivElement>(null)
   const slot = useTopBarSlotHost()
+  // A palette with `nav: 'top'` drops the drawer and puts the sections in the top bar.
+  const top = useNavPlacement() === 'top'
 
   const found = findNavItem(sections, path)
   const current = found?.item
@@ -59,7 +63,7 @@ export function AppShell({ sections, topBarActions }: { sections: NavSection[]; 
     <TooltipProvider>
       <TopBarSlotProvider value={slot.value}>
         <div className="flex h-full overflow-hidden">
-          <SideNav sections={sections} current={navCurrent} onNavigate={navigate} collapsed={collapsed} />
+          {!top && <SideNav sections={sections} current={navCurrent} onNavigate={navigate} collapsed={collapsed} />}
           <div ref={body} data-slot="app-body" className={cn('flex min-w-0 flex-1 flex-col', full ? 'overflow-hidden' : 'overflow-y-auto')}>
             <TopBar
               section={section}
@@ -68,16 +72,26 @@ export function AppShell({ sections, topBarActions }: { sections: NavSection[]; 
               title={current?.label ?? 'Not found'}
               collapsed={collapsed}
               onToggleCollapsed={toggleCollapsed}
-              actions={topBarActions}
+              actions={
+                top ? (
+                  <>
+                    {topBarActions}
+                    <TopNavPinned sections={sections} current={navCurrent} />
+                  </>
+                ) : (
+                  topBarActions
+                )
+              }
               slotRef={slot.setTarget}
               hideBreadcrumb={slot.hideBreadcrumb}
+              nav={top ? <TopNav sections={sections} current={navCurrent} compact={slot.hideBreadcrumb} /> : undefined}
             />
             {full ? (
               <main className="min-h-0 flex-1 overflow-hidden">
                 <Page key={current?.path} />
               </main>
             ) : (
-              <main className="mx-auto w-full max-w-[96rem] p-6 lg:p-8">
+              <main className="w-full p-6 lg:p-8">
                 <Page key={current?.path} />
               </main>
             )}

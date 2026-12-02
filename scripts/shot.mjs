@@ -9,6 +9,7 @@ import { join } from 'node:path'
 
 const [route = '/', out = 'shot.png', mode = 'light', w = '1440', h = '900', waitMs = '7000'] = process.argv.slice(2).filter((a) => !a.startsWith('--'))
 const fullPage = process.argv.includes('--full')
+const palette = process.argv.find((a) => a.startsWith('--palette='))?.slice(10)
 const width = +w
 const height = +h
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
@@ -55,7 +56,7 @@ try {
 
   await send('Page.enable')
   await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 600 })
-  await send('Page.navigate', { url: `http://localhost:5291/?shot-mode=${mode}#${route}` })
+  await send('Page.navigate', { url: `http://localhost:5291/?shot-mode=${mode}${palette ? `&shot-palette=${palette}` : ''}#${route}` })
   await sleep(+waitMs)
   let clip
   if (fullPage) {

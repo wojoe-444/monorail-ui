@@ -29,6 +29,7 @@ export function applyTheme(root: HTMLElement, { mode = 'light', palette = APP.de
 
   root.classList.toggle('dark', dark)
   root.dataset.palette = selected.id
+  root.dataset.nav = selected.nav ?? 'side'
   if (selected.shape) root.dataset.shape = selected.shape
   else delete root.dataset.shape
   if (selected.texture) root.dataset.texture = selected.texture
@@ -96,6 +97,12 @@ export function useThemeMode(): [ThemeMode, () => void] {
   )
   const toggle = useCallback(() => setThemeMode(mode === 'dark' ? 'light' : 'dark'), [])
   return [m, toggle]
+}
+
+/** Where the navigation sits for the current palette: the drawer (`side`) or menus in the top bar (`top`). */
+export function useNavPlacement(): 'side' | 'top' {
+  const [id] = usePalette()
+  return findPalette(id).nav ?? 'side'
 }
 
 /** Current palette id and a setter. */

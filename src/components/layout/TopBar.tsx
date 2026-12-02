@@ -23,6 +23,8 @@ interface TopBarProps {
   slotRef?: (el: HTMLDivElement | null) => void
   /** A page's `TopBarPortal` has taken the breadcrumb's place. */
   hideBreadcrumb?: boolean
+  /** Top navigation (`TopNav`): takes the place of the drawer toggle and the breadcrumb. */
+  nav?: ReactNode
 }
 
 /**
@@ -42,35 +44,43 @@ export function TopBar({
   actions,
   slotRef,
   hideBreadcrumb,
+  nav,
 }: TopBarProps) {
   const [mode, toggleMode] = useThemeMode()
   const modeLabel = mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
   return (
-    <header data-slot="top-bar" className="sticky top-0 z-10 flex h-10 shrink-0 items-center gap-3 border-b bg-background/85 px-4 backdrop-blur">
-      <Button
-        variant="ghost"
-        size="icon"
-        className="-ml-1.5 size-7"
-        onClick={onToggleCollapsed}
-        aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'}
-        title={collapsed ? 'Expand navigation' : 'Collapse navigation'}
-      >
-        <PanelLeft />
-      </Button>
-      <span className="h-5 w-px shrink-0 bg-border" aria-hidden />
-      <nav aria-label="Breadcrumb" className={cn('min-w-0 flex-1 items-center gap-1.5 text-sm', hideBreadcrumb ? 'hidden' : 'flex')}>
-        <Crumb label={section?.label ?? APP.name} path={section?.path ?? '/'} onNavigate={onNavigate} className="hidden sm:inline" />
-        <ChevronRight className="hidden size-3.5 shrink-0 text-muted-foreground sm:block" aria-hidden />
-        {parent && (
-          <>
-            <Crumb label={parent.label} path={parent.path} onNavigate={onNavigate} />
-            <ChevronRight className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
-          </>
-        )}
-        <span className="min-w-0 flex-1 truncate font-medium" aria-current="page">
-          {title}
-        </span>
-      </nav>
+    <header
+      data-slot="top-bar"
+      className="sticky top-0 z-10 flex h-10 shrink-0 items-center gap-3 border-b bg-background/85 px-4 backdrop-blur"
+    >
+      {nav ?? (
+        <>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="-ml-1.5 size-7"
+            onClick={onToggleCollapsed}
+            aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'}
+            title={collapsed ? 'Expand navigation' : 'Collapse navigation'}
+          >
+            <PanelLeft />
+          </Button>
+          <span className="h-5 w-px shrink-0 bg-border" aria-hidden />
+          <nav aria-label="Breadcrumb" className={cn('min-w-0 flex-1 items-center gap-1.5 text-sm', hideBreadcrumb ? 'hidden' : 'flex')}>
+            <Crumb label={section?.label ?? APP.name} path={section?.path ?? '/'} onNavigate={onNavigate} className="hidden sm:inline" />
+            <ChevronRight className="hidden size-3.5 shrink-0 text-muted-foreground sm:block" aria-hidden />
+            {parent && (
+              <>
+                <Crumb label={parent.label} path={parent.path} onNavigate={onNavigate} />
+                <ChevronRight className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+              </>
+            )}
+            <span className="min-w-0 flex-1 truncate font-medium" aria-current="page">
+              {title}
+            </span>
+          </nav>
+        </>
+      )}
       <div ref={slotRef} className="flex min-w-0 flex-1 items-center gap-3 empty:hidden" />
       <TopBarSearch compact={hideBreadcrumb} />
       {actions}

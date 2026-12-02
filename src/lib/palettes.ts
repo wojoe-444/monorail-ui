@@ -43,6 +43,11 @@ export interface Palette {
   texture?: 'leaf' | 'leaf-ink'
   /** A picture behind the whole app; the page, cards and drawer turn to frosted glass over it. */
   backdrop?: Backdrop
+  /**
+   * `top`: no drawer. The sections become menus in the top bar, in place of
+   * the breadcrumb (AppShell reads this through `useNavPlacement`).
+   */
+  nav?: 'side' | 'top'
 }
 
 /**
@@ -109,9 +114,13 @@ const BACKDROPS = {
   moonlitLake: { ...picture('moonlit-lake'), layout: 'liquid', dim: 0.15, color: 'oklch(0.25 0.07 275)' },
   ember: { ...picture('ember'), layout: 'liquid', dim: 0.1, color: 'oklch(0.2 0.07 30)' },
   nebula: { ...picture('nebula'), layout: 'liquid', dim: 0.08, color: 'oklch(0.2 0.08 290)' },
+  meridian: { ...picture('meridian'), layout: 'glass', dim: 0, color: 'oklch(0.84 0.005 255)' },
+  porcelain: { ...picture('porcelain'), layout: 'glass', dim: 0, color: 'oklch(0.97 0.002 260)' },
+  linen: { ...picture('linen'), layout: 'glass', dim: 0, color: 'oklch(0.96 0.01 80)' },
+  cloud: { ...picture('cloud'), layout: 'glass', dim: 0, color: 'oklch(0.96 0.006 245)' },
 } satisfies Record<string, Backdrop>
 
-export const DEFAULT_PALETTE = 'sand-ink'
+export const DEFAULT_PALETTE = 'porcelain'
 
 export const PALETTES: Palette[] = [
   { id: 'indigo-ink', name: 'Indigo Ink', blurb: 'Navy chrome, indigo primary', ph: 277, pc: 0.23, nh: 265, nc: 0.01, sidebar: 'dark' },
@@ -141,7 +150,7 @@ export const PALETTES: Palette[] = [
   { id: 'warm-stone', name: 'Warm Stone', blurb: 'Stone gray with a warm lean, muted clay accent', ph: 55, pc: 0.06, nh: 70, nc: 0.008, sidebar: 'dark', sh: 65, neutral: true },
   { id: 'sage', name: 'Sage', blurb: 'Gray-green neutrals, quiet sage accent', ph: 150, pc: 0.05, nh: 145, nc: 0.007, sidebar: 'dark', sh: 150, neutral: true },
   { id: 'true-gray', name: 'True Gray', blurb: 'Pure neutral gray, no tint at all', ph: 0, pc: 0, nh: 0, nc: 0, sidebar: 'dark', sh: 0, neutral: true },
-  { id: 'sand-ink', name: 'Sand & Ink', blurb: 'Default. Cream paper, khaki accent, light drawer', ph: 80, pc: 0.07, nh: 85, nc: 0.01, sidebar: 'light', neutral: true },
+  { id: 'sand-ink', name: 'Sand & Ink', blurb: 'Cream paper, khaki accent, light drawer', ph: 80, pc: 0.07, nh: 85, nc: 0.01, sidebar: 'light', neutral: true },
   {
     id: 'botanical',
     name: 'Botanical',
@@ -417,6 +426,57 @@ export const PALETTES: Palette[] = [
     ph: 295, pc: 0.17, nh: 285, nc: 0.014, sidebar: 'dark', sh: 285,
     backdrop: BACKDROPS.nebula,
   },
+
+  // Top navigation: no drawer, the sections as menus in a frosted top bar.
+  {
+    id: 'meridian',
+    name: 'Meridian',
+    blurb: 'Soft graphite ribbons; menus along the top, no drawer',
+    ph: 255, pc: 0.11, nh: 250, nc: 0.004, sidebar: 'dark', sh: 250,
+    neutral: true,
+    backdrop: BACKDROPS.meridian,
+    nav: 'top',
+    tune: (dark) => neutralGlass(dark, 250, 0.002),
+  },
+  {
+    id: 'porcelain',
+    name: 'Porcelain',
+    blurb: 'Default. Bright white ribbons, charcoal accent; menus along the top',
+    ph: 260, pc: 0.02, nh: 260, nc: 0.003, sidebar: 'dark', sh: 260,
+    neutral: true,
+    backdrop: BACKDROPS.porcelain,
+    nav: 'top',
+    // A near-black primary in light mode, near-white in dark: the button reads as ink, not color.
+    tune: (dark): Record<string, string> => ({
+      ...neutralGlass(dark, 260, 0.002, 0.14),
+      ...(dark
+        ? { primary: o(0.93, 0.004, 260), 'primary-foreground': o(0.2, 0.004, 260), 'primary-soft': o(0.3, 0.004, 260), 'primary-soft-foreground': o(0.93, 0.004, 260), ring: o(0.8, 0.004, 260, 0.5) }
+        : { primary: o(0.25, 0.006, 260), 'primary-foreground': o(0.985, 0, 0), 'primary-soft': o(0.25, 0.006, 260, 0.08), 'primary-soft-foreground': o(0.25, 0.006, 260), ring: o(0.3, 0.006, 260, 0.4) }),
+    }),
+  },
+  {
+    id: 'linen',
+    name: 'Linen',
+    blurb: 'Warm white ribbons on ivory, ink-navy accent; menus along the top',
+    ph: 262, pc: 0.09, nh: 75, nc: 0.006, sidebar: 'dark', sh: 70,
+    neutral: true,
+    backdrop: BACKDROPS.linen,
+    nav: 'top',
+    tune: (dark): Record<string, string> => ({
+      ...neutralGlass(dark, 75, 0.006, 0.14),
+      ...(dark ? {} : { primary: o(0.36, 0.08, 262), 'primary-soft-foreground': o(0.36, 0.08, 262) }),
+    }),
+  },
+  {
+    id: 'cloud',
+    name: 'Cloud',
+    blurb: 'White ribbons with a cool trace, clear blue accent; menus along the top',
+    ph: 248, pc: 0.13, nh: 245, nc: 0.005, sidebar: 'dark', sh: 245,
+    neutral: true,
+    backdrop: BACKDROPS.cloud,
+    nav: 'top',
+    tune: (dark) => neutralGlass(dark, 245, 0.004, 0.14),
+  },
 ]
 
 /** Display groups, in PALETTES order. */
@@ -430,6 +490,7 @@ export const PALETTE_GROUPS: { label: string; from: number; to: number }[] = [
   { label: 'Pictures: daytime', from: 43, to: 49 },
   { label: 'Pictures: illustrated', from: 49, to: 55 },
   { label: 'Moody (liquid glass)', from: 55, to: 61 },
+  { label: 'Top navigation', from: 61, to: 65 },
 ]
 
 export function findPalette(id: string | null | undefined): Palette {
@@ -660,6 +721,26 @@ function glass(p: Palette, b: Backdrop, dark: boolean): Record<string, string> {
     'sidebar-border': o(1, 0, 0, 0.14),
     'sidebar-ring': o(1, 0, 0, 0.6),
   }
+}
+
+/**
+ * Near-neutral glass for the top-navigation themes. `glass()` tints every
+ * surface and line with a fixed chroma of the neutral hue, which reads as
+ * blue on a cool palette; this keeps them at chroma `c` (lines at 3c).
+ * `lift` makes the light-mode glass and cards more opaque, so they read as
+ * white rather than gray over a bright picture.
+ */
+function neutralGlass(dark: boolean, h: number, c: number, lift = 0): Record<string, string> {
+  return dark
+    ? { glass: o(0.19, c * 2, h, 0.56), card: o(0.21, c * 2, h, 0.58) }
+    : {
+        glass: o(0.99, c, h, 0.6 + lift),
+        card: o(0.995, c, h, 0.62 + lift),
+        border: o(0.35, c * 3, h, 0.12),
+        input: o(0.35, c * 3, h, 0.2),
+        muted: o(0.35, c * 3, h, 0.08),
+        secondary: o(0.35, c * 3, h, 0.1),
+      }
 }
 
 /**
