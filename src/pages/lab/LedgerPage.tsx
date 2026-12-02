@@ -43,6 +43,20 @@ export function LedgerPage() {
   )
 }
 
+/**
+ * The workbook alone (toolbar, grid, status bar), without the page header,
+ * for use as one page inside a larger dashboard. Fills a flex column.
+ */
+export function LedgerWorkbook() {
+  const feed = useLiveData<WorldIndicators>(WORLD_INDICATORS)
+  const ledger = useMemo(() => (feed.data ? buildLedger(feed.data) : null), [feed.data])
+  return (
+    <LoadGate feeds={[feed]} label="Opening the workbook" className="flex-1">
+      {() => (ledger ? <Sheet ledger={ledger} /> : null)}
+    </LoadGate>
+  )
+}
+
 type Pos = { iso3: string; c: number }
 
 function Sheet({ ledger }: { ledger: Ledger }) {
@@ -62,7 +76,10 @@ function Sheet({ ledger }: { ledger: Ledger }) {
   const { items, dataRows } = useMemo(() => {
     const needle = q.trim().toLowerCase()
     const rows = ledger.rows.filter(
-      (r) => (region === 'all' || r.region === region) && (income === 'all' || r.income === income) && (!needle || r.name.toLowerCase().includes(needle)),
+      (r) =>
+        (region === 'all' || r.region === region) &&
+        (income === 'all' || r.income === income) &&
+        (!needle || r.name.toLowerCase().includes(needle)),
     )
     const dir = sort.dir === 'asc' ? 1 : -1
     const cmp = (a: LedgerRow, b: LedgerRow) => {
@@ -118,7 +135,9 @@ function Sheet({ ledger }: { ledger: Ledger }) {
       const next = { iso3: row.iso3, c: Math.max(0, Math.min(COLUMNS.length - 1, c)) }
       setAnchor((a) => (extend ? (a ?? { iso3: activeRow?.iso3 ?? row.iso3, c: active.c }) : null))
       setActive(next)
-      requestAnimationFrame(() => document.getElementById(cellId(next.iso3, next.c))?.scrollIntoView({ block: 'nearest', inline: 'nearest' }))
+      requestAnimationFrame(() =>
+        document.getElementById(cellId(next.iso3, next.c))?.scrollIntoView({ block: 'nearest', inline: 'nearest' }),
+      )
     },
     [dataRows, activeRow, active.c],
   )
@@ -139,7 +158,8 @@ function Sheet({ ledger }: { ledger: Ledger }) {
     else if (k === 'PageDown') (handled(), moveTo(ai + page, active.c, ext))
     else if (k === 'PageUp') (handled(), moveTo(ai - page, active.c, ext))
     else if (k === 'Home') (handled(), e.ctrlKey ? moveTo(0, 0, ext) : moveTo(ai, 0, ext))
-    else if (k === 'End') (handled(), e.ctrlKey ? moveTo(dataRows.length - 1, COLUMNS.length - 1, ext) : moveTo(ai, COLUMNS.length - 1, ext))
+    else if (k === 'End')
+      (handled(), e.ctrlKey ? moveTo(dataRows.length - 1, COLUMNS.length - 1, ext) : moveTo(ai, COLUMNS.length - 1, ext))
     else if (k === 'Enter') (handled(), setDetail(true))
     else if (k === 's' && !e.ctrlKey && !e.metaKey) (handled(), sortBy(active.c))
     else if (k === '/') (handled(), search.current?.focus())
@@ -149,7 +169,9 @@ function Sheet({ ledger }: { ledger: Ledger }) {
   // After a sort or filter the cursor keeps its country; bring it back into view.
   useEffect(() => {
     if (!activeRow) return
-    requestAnimationFrame(() => document.getElementById(cellId(activeRow.iso3, active.c))?.scrollIntoView({ block: 'nearest', inline: 'nearest' }))
+    requestAnimationFrame(() =>
+      document.getElementById(cellId(activeRow.iso3, active.c))?.scrollIntoView({ block: 'nearest', inline: 'nearest' }),
+    )
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sort, group, region, income])
 
@@ -276,7 +298,10 @@ function Sheet({ ledger }: { ledger: Ledger }) {
             <span className="text-muted-foreground">No rows match the filters.</span>
           ) : isRange ? (
             <>
-              =SELECTION({nameBox}) <span className="text-muted-foreground">· {cellCount} cells · stats for column {col.letter} below</span>
+              =SELECTION({nameBox}){' '}
+              <span className="text-muted-foreground">
+                · {cellCount} cells · stats for column {col.letter} below
+              </span>
             </>
           ) : (
             <>
