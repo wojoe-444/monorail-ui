@@ -59,33 +59,46 @@ export function AppShell({ sections, topBarActions }: { sections: NavSection[]; 
     setCollapsed(next)
   }
 
+  const topBar = (
+    <TopBar
+      section={section}
+      parent={found?.parent ? { label: found.parent.label, path: found.parent.path } : undefined}
+      onNavigate={navigate}
+      title={current?.label ?? 'Not found'}
+      collapsed={collapsed}
+      onToggleCollapsed={toggleCollapsed}
+      actions={
+        top ? (
+          <>
+            {topBarActions}
+            <TopNavPinned sections={sections} current={navCurrent} />
+          </>
+        ) : (
+          topBarActions
+        )
+      }
+      slotRef={slot.setTarget}
+      hideBreadcrumb={slot.hideBreadcrumb}
+      nav={top ? <TopNav sections={sections} current={navCurrent} compact={slot.hideBreadcrumb} /> : undefined}
+    />
+  )
+
+  // With the drawer, the top bar sticks inside the scrolling column. With top
+  // navigation it sits above the column, outside it, so picture themes can
+  // lay it on the picture and the page on its own rounded sheet (theme.css);
+  // --sticky-top then drops to 0 for things that stick under the top bar.
   return (
     <TooltipProvider>
       <TopBarSlotProvider value={slot.value}>
-        <div className="flex h-full overflow-hidden">
+        <div className={cn('flex h-full overflow-hidden', top && 'flex-col')}>
           {!top && <SideNav sections={sections} current={navCurrent} onNavigate={navigate} collapsed={collapsed} />}
-          <div ref={body} data-slot="app-body" className={cn('flex min-w-0 flex-1 flex-col', full ? 'overflow-hidden' : 'overflow-y-auto')}>
-            <TopBar
-              section={section}
-              parent={found?.parent ? { label: found.parent.label, path: found.parent.path } : undefined}
-              onNavigate={navigate}
-              title={current?.label ?? 'Not found'}
-              collapsed={collapsed}
-              onToggleCollapsed={toggleCollapsed}
-              actions={
-                top ? (
-                  <>
-                    {topBarActions}
-                    <TopNavPinned sections={sections} current={navCurrent} />
-                  </>
-                ) : (
-                  topBarActions
-                )
-              }
-              slotRef={slot.setTarget}
-              hideBreadcrumb={slot.hideBreadcrumb}
-              nav={top ? <TopNav sections={sections} current={navCurrent} compact={slot.hideBreadcrumb} /> : undefined}
-            />
+          {top && topBar}
+          <div
+            ref={body}
+            data-slot="app-body"
+            className={cn('flex min-h-0 min-w-0 flex-1 flex-col', full ? 'overflow-hidden' : 'overflow-y-auto')}
+          >
+            {!top && topBar}
             {full ? (
               <main className="min-h-0 flex-1 overflow-hidden">
                 <Page key={current?.path} />
